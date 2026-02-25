@@ -1,0 +1,14 @@
+=== CSL7110 Q2: Min-Hashing D1 vs D2 ===
+Universe: 1681 3-grams
+D1: 766  D2: 1080
+True Jaccard: 0.0982
+
+t    | Approx J | Error
+-------------------------
+  20 |  0.0500 | 0.0482
+  60 |  0.1333 | 0.0352
+ 150 |  0.0600 | 0.0382
+ 300 |  0.1133 | 0.0152
+ 600 |  0.0967 | 0.0015
+
+🎉 Q2 COMPLETE! Screenshot this!

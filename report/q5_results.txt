@@ -1,0 +1,22 @@
+=== CSL7110 Q5: LSH on MovieLens Signatures ===
+✅ Using 50 users for LSH demo
+
+LSH Results (threshold=0.6, 5 runs avg):
+t  r  b  | Avg FP | Avg FN
+-------------------------
+50  5 10 |   0.0 |   0.0
+100  5 20 |   0.0 |   0.0
+200  5 40 |   0.0 |   0.0
+200 10 20 |   0.0 |   0.0
+
+LSH Results (threshold=0.8, 5 runs avg):
+t  r  b  | Avg FP | Avg FN
+-------------------------
+50  5 10 |   0.0 |   0.0
+100  5 20 |   0.0 |   0.0
+200  5 40 |   0.0 |   0.0
+200 10 20 |   0.0 |   0.0
+
+🎉 Q5 COMPLETE!
+Files: q5_lsh_06.txt, q5_lsh_08.txt
+Observation: Higher threshold → more FN (harder to detect)

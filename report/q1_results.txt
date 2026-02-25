@@ -1,0 +1,43 @@
+=== CSL7110 Q1: k-Grams & Jaccard Similarity ===
+✅ Found all 4 documents!
+Document lengths: {'D1': 1750, 'D2': 1748, 'D3': 2133, 'D4': 1436}
+
+🔨 Generating k-grams...
+✅ char2: {'D1': 264, 'D2': 263, 'D3': 270, 'D4': 256}
+✅ char3: {'D1': 766, 'D2': 763, 'D3': 829, 'D4': 699}
+✅ word2: {'D1': 279, 'D2': 278, 'D3': 337, 'D4': 232}
+
+📊 Computing 6 pairs × 3 k-gram types = 18 values
+
+Char-2 Jaccard Similarity:
+Pair     | Jaccard
+--------------------
+D1-D2 | 0.9812
+D1-D3 | 0.8102
+D1-D4 | 0.6404
+D2-D3 | 0.7946
+D2-D4 | 0.6372
+D3-D4 | 0.6489
+
+Char-3 Jaccard Similarity:
+Pair     | Jaccard
+--------------------
+D1-D2 | 0.9780
+D1-D3 | 0.5792
+D1-D4 | 0.3045
+D2-D3 | 0.5669
+D2-D4 | 0.3054
+D3-D4 | 0.3116
+
+Word-2 Jaccard Similarity:
+Pair     | Jaccard
+--------------------
+D1-D2 | 0.9408
+D1-D3 | 0.1823
+D1-D4 | 0.0302
+D2-D3 | 0.1737
+D2-D4 | 0.0303
+D3-D4 | 0.0161
+
+🎉 Q1 COMPLETE! Copy these 18 numbers to your PDF!
+Take screenshot of this output!

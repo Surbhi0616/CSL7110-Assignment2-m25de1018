@@ -1,0 +1,94 @@
+apple ceo tim cook is
+
+
+cat > q2_minhash.py << 'EOF'
+#!/usr/bin/env python3
+"""CSL7110 Assignment 2 - Q2: Min-Hashing D1 vs D2"""
+import random
+import itertools
+print("=== CSL7110 Q2: Min-Hashing D1 vs D2 ===")
+
+# Read D1, D2 only
+docs = {}
+for name in ["D1", "D2"]:
+    with open(f"minhash/{name}.txt", "r", encoding="utf-8") as f:
+        docs[name] = f.read().lower()
+
+def char_kgrams(text, k):
+    grams = set()
+    for i in range(len(text) - k + 1):
+        grams.add(text[i:i+k])
+    return grams
+
+# Get 3-grams for D1, D2
+char3_D1 = char_kgrams(docs["D1"], 3)
+char3_D2 = char_kgrams(docs["D2"], 3)
+
+# Build universe (all unique 3-grams)
+all_3grams = sorted(char3_D1 | char3_D2)
+gram_to_id = {g: i for i, g in enumerate(all_3grams)}
+n = len(all_3grams)
+
+# Document sets as indices
+doc_sets = {
+    "D1": {gram_to_id[g] for g in char3_D1},
+    "D2": {gram_to_id[g] for g in char3_D2}
+}
+
+print(f"✅ Universe size: {n} unique 3-grams")
+print(f"D1: {len(doc_sets['D1'])} 3-grams")
+print(f"D2: {len(doc_sets['D2'])} 3-grams")
+
+def jaccard(A, B):
+    inter = len(A & B)
+    union = len(A | B)
+    return inter / union if union > 0 else 0.0
+
+true_jaccard = jaccard(char3_D1, char3_D2)
+print(f"True Jaccard(D1,D2): {true_jaccard:.4f}\n")
+
+# Hash family h(x) = (a*x + b) mod m
+m = 20011  # Large prime > 10,000
+t_values = [20, 60, 150, 300, 600]
+
+def make_hash_functions(t):
+    funcs = []
+    used = set()
+    while len(funcs) < t:
+        a = random.randint(1, m-1)
+        b = random.randint(0, m-1)
+        if (a, b) not in used:
+            used.add((a, b))
+            funcs.append(lambda x, a=a, b=b: (a * x + b) % m)
+    return funcs
+
+def minhash_signature(doc_set, hash_funcs):
+    sig = []
+    for h in hash_funcs:
+        min_hash = min(h(i) for i in doc_set)
+        sig.append(min_hash)
+    return sig
+
+def sig_jaccard(sig1, sig2):
+    matches = sum(1 for x, y in zip(sig1, sig2) if x == y)
+    return matches / len(sig1)
+
+print("t     | Approx Jaccard | Error")
+print("-" * 35)
+
+results = []
+for t in t_values:
+    hash_funcs = make_hash_functions(t)
+    sig_D1 = minhash_signature(doc_sets["D1"], hash_funcs)
+    sig_D2 = minhash_signature(doc_sets["D2"], hash_funcs)
+    approx = sig_jaccard(sig_D1, sig_D2)
+    error = abs(approx - true_jaccard)
+    results.append((t, approx, error))
+    print(f"{t:4d} | {approx:11.4f} | {error:5.4f}")
+
+print(f"\n🎉 Q2 COMPLETE! 5 numbers ready for PDF:")
+print("t=20:", results[0][1])
+print("t=60:", results[1][1])
+print("t=150:", results[2][1])
+print("t=300:", results[3][1])
+print("t=600:", results[4][1])

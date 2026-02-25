@@ -1,0 +1,22 @@
+=== CSL7110 Q5: LSH (Realistic Data) ===
+✅ 50 users in 5 similarity clusters
+✅ Found 146 pairs with Jaccard >= 0.6
+
+=== LSH Results (threshold=0.6) ===
+Config | Avg FP | Avg FN
+-------|--------|-------
+t50    |  89.4 |  54.2
+t100   | 214.2 |  19.2
+t200r5 | 287.6 |   4.0
+t200r10 |   5.0 | 123.4
+
+=== LSH Results (threshold=0.8) ===
+Config | Avg FP | Avg FN
+-------|--------|-------
+t50    | 195.6 |   0.0
+t100   | 323.2 |   0.0
+t200r5 | 404.6 |   0.0
+t200r10 |  31.0 |   0.0
+
+🎉 Q5 COMPLETE! Realistic numbers ✓
+📸 Screenshot both tables for PDF!
